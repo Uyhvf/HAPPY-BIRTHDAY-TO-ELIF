@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Question For You 🐰</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd1e8, #fff0f5, #d1f0ff);
+    background-size: 400% 400%;
+    animation: bgshift 10s ease infinite;
+    overflow: hidden;
+  }
+  @keyframes bgshift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  .card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 30px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+  }
+  .mascot {
+    font-size: 70px;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+  h1 { color: #ff6fa5; font-size: 22px; margin: 15px 0 25px; }
+  .btns { display: flex; gap: 20px; justify-content: center; position: relative; height: 60px; }
+  button {
+    padding: 14px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.15s ease;
+  }
+  .yes {
+    background: #ff6fa5;
+    color: white;
+  }
+  .yes:hover { transform: scale(1.1); }
+  .no {
+    background: #eee;
+    color: #555;
+    position: relative;
+  }
+  .progress {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #aa6c8a;
+  }
+  #final { display: none; }
+  .hearts span {
+    position: fixed;
+    top: -10%;
+    font-size: 22px;
+    animation: fall linear forwards;
+    pointer-events: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="quiz">
+  <div class="mascot" id="mascot">😺</div>
+  <h1 id="question">Are you ready for some important questions say no to continue hehehee</h1>
+  <div class="btns">
+    <button class="yes" onclick="nextQuestion()">Yes</button>
+    <button class="no" id="noBtn">No</button>
+  </div>
+  <div class="progress" id="progress">Question 1 of 5</div>
+</div>
+
+<div class="card" id="final">
+  <div class="mascot" style="font-size:90px;">🐰🎂</div>
+  <h1 style="font-size:26px;">Happy Birthday, my love! 🎉<br><br>You said yes to everything, just like you're the best part of my life. I love you so much. 💖</h1>
+</div>
+
+<script>
+const questions = [
+  "Are you ready for some important questionsclick no it's a trap🤓?",
+  "Do you agree that you're the cutest human in my life?",
+  "Is it true that I'm the luckiest person to have u?",
+  "Does m cat loves me🫣?",
+  "Will you let me spoil you all day today?",
+  "Do you accept this birthday kiss and hug from me? 😘🤗"
+];
+
+const mascots = ["🐱","🐰","🐱","🐰","🐱","🐰"];
+
+let step = 0;
+
+const questionEl = document.getElementById('question');
+const mascotEl = document.getElementById('mascot');
+const progressEl = document.getElementById('progress');
+const noBtn = document.getElementById('noBtn');
+
+function nextQuestion() {
+  step++;
+  if (step >= questions.length) {
+    document.getElementById('quiz').style.display = 'none';
+    document.getElementById('final').style.display = 'block';
+    launchHearts();
+    return;
+  }
+  questionEl.textContent = questions[step];
+  mascotEl.textContent = mascots[step % mascots.length];
+  progressEl.textContent = `Question ${step + 1 > 5 ? 5 : step + 1} of 5`;
+  noBtn.style.position = 'static';
+}
+
+function dodge() {
+  const btns = document.querySelector('.btns');
+  const maxX = btns.offsetWidth - noBtn.offsetWidth;
+  const maxY = btns.offsetHeight - noBtn.offsetHeight;
+  const x = Math.random() * maxX - maxX/2;
+  const y = Math.random() * 40 - 20;
+  noBtn.style.position = 'relative';
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+}
+
+noBtn.addEventListener('mouseover', dodge);
+noBtn.addEventListener('click', dodge);
+noBtn.addEventListener('touchstart', function(e){
+  e.preventDefault();
+  dodge();
+});
+
+function launchHearts() {
+  const heartsDiv = document.createElement('div');
+  heartsDiv.className = 'hearts';
+  document.body.appendChild(heartsDiv);
+  const emojis = ['💖','🎉','🌸','🐰🐈💞💗','🎈','✨'];
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      const span = document.createElement('span');
+      span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      span.style.left = Math.random()*100 + 'vw';
+      span.style.animationDuration = (3 + Math.random()*3) + 's';
+      heartsDiv.appendChild(span);
+      setTimeout(() => span.remove(), 6000);
+    }, i * 150);
+  }
+}
+</script>
+
+</body>
+</html>
